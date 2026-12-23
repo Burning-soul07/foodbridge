@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FoodBridge — Surplus Food Redistribution</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="/" class="brand">
+        <span class="brand-mark"></span>
+        <span>FoodBridge</span>
+      </a>
+      <nav id="nav-actions"></nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow">
+          <span class="live-dot"></span>
+          <span>UN SDG 2 · Zero Hunger & SDG 12 · Responsible Consumption</span>
+        </div>
+        <h1>Redirecting surplus meals from local kitchens to people who need them.</h1>
+        <p class="subtitle">A real-time coordination network connecting restaurants, canteens, and bakeries with verified NGOs before edible food goes to waste.</p>
+      </div>
+
+      <aside class="ledger">
+        <div class="ledger-header">Live Impact Ledger</div>
+        <div class="ledger-row">
+          <span class="ledger-label">Meals Rescued</span>
+          <span class="ledger-value" id="stat-meals">0</span>
+        </div>
+        <div class="ledger-row">
+          <span class="ledger-label">Active Pickups</span>
+          <span class="ledger-value" id="stat-active">0</span>
+        </div>
+        <div class="ledger-row">
+          <span class="ledger-label">Partner NGOs</span>
+          <span class="ledger-value" id="stat-ngos">0</span>
+        </div>
+      </aside>
+    </section>
+
+    <section id="auth-section" class="panel hidden">
+      <div class="panel-header">
+        <div class="tabs">
+          <button class="tab active" id="tab-login" type="button">Sign In</button>
+          <button class="tab" id="tab-register" type="button">Create Account</button>
+        </div>
+        <button type="button" class="btn-ghost" id="close-auth-btn">Close</button>
+      </div>
+
+      <form id="login-form" class="form-grid">
+        <div class="field">
+          <label for="login-email">Email Address</label>
+          <input type="email" id="login-email" placeholder="you@organization.org" required>
+        </div>
+        <div class="field">
+          <label for="login-password">Password</label>
+          <input type="password" id="login-password" placeholder="Enter your password" required>
+        </div>
+        <div class="field field-action">
+          <button type="submit" class="btn-primary">Sign In</button>
+        </div>
+      </form>
+
+      <form id="register-form" class="form-grid hidden">
+        <div class="field">
+          <label for="reg-name">Full Name</label>
+          <input type="text" id="reg-name" placeholder="e.g. Rohan Sharma" required>
+        </div>
+        <div class="field">
+          <label for="reg-email">Email Address</label>
+          <input type="email" id="reg-email" placeholder="rohan@kitchen.com" required>
+        </div>
+        <div class="field">
+          <label for="reg-password">Password</label>
+          <input type="password" id="reg-password" placeholder="Minimum 6 characters" required>
+        </div>
+        <div class="field">
+          <label for="reg-role">Account Role</label>
+          <select id="reg-role" required>
+            <option value="donor">Food Donor (Restaurant / Canteen)</option>
+            <option value="ngo">NGO / Volunteer Partner</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="reg-org">Organization Name</label>
+          <input type="text" id="reg-org" placeholder="e.g. Model College Canteen" required>
+        </div>
+        <div class="field">
+          <label for="reg-phone">Contact Number</label>
+          <input type="text" id="reg-phone" placeholder="10-digit mobile number" required>
+        </div>
+        <div class="field field-wide">
+          <label for="reg-address">Street Address</label>
+          <input type="text" id="reg-address" placeholder="Building, street, area, city" required>
+        </div>
+        <div class="field field-action">
+          <button type="submit" class="btn-primary">Create Account</button>
+        </div>
+      </form>
+    </section>
+
+    <section id="donor-section" class="panel hidden">
+      <div class="panel-header">
+        <div>
+          <h2>Post Surplus Food</h2>
+          <p class="panel-sub">List excess prepared or packaged food for immediate NGO pickup.</p>
+        </div>
+      </div>
+      <form id="listing-form" class="form-grid">
+        <div class="field">
+          <label for="food-title">Food Description</label>
+          <input type="text" id="food-title" placeholder="e.g. Veg Pulao, Dal Tadka & Roti" required>
+        </div>
+        <div class="field">
+          <label for="food-category">Category</label>
+          <select id="food-category" required>
+            <option value="Veg">Veg</option>
+            <option value="Non-Veg">Non-Veg</option>
+            <option value="Packaged">Packaged</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="food-servings">Estimated Servings</label>
+          <input type="number" id="food-servings" placeholder="e.g. 25" min="1" required>
+        </div>
+        <div class="field">
+          <label for="food-expires">Best Before</label>
+          <input type="datetime-local" id="food-expires" required>
+        </div>
+        <div class="field field-wide">
+          <label for="food-address">Pickup Location</label>
+          <input type="text" id="food-address" placeholder="Full address and landmark for pickup" required>
+        </div>
+        <div class="field field-action">
+          <button type="submit" class="btn-primary">Publish Listing</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="feed-section">
+      <div class="feed-header">
+        <div>
+          <h2>Live Food Listings</h2>
+          <p class="panel-sub" id="feed-count">Loading listings...</p>
+        </div>
+        <div class="feed-controls">
+          <input type="search" id="search-input" class="search-box" placeholder="Search food, donor, or area...">
+          <div class="filters">
+            <button class="filter-btn active" data-status="">All</button>
+            <button class="filter-btn" data-status="available">Available</button>
+            <button class="filter-btn" data-status="claimed">Claimed</button>
+            <button class="filter-btn" data-status="completed">Completed</button>
+          </div>
+        </div>
+      </div>
+      <div id="listings-grid" class="listings-grid"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>FoodBridge · Surplus Food Redistribution Network</span>
+      <span>Built for UN SDG 2 & SDG 12</span>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
