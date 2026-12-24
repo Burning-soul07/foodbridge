@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FoodBridge — Surplus Redistribution Dispatch</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand-group">
+        <a href="/" class="brand">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <span>FoodBridge</span>
+        </a>
+        <span class="brand-divider" aria-hidden="true"></span>
+        <span class="brand-meta">SDG 02 &amp; 12 Dispatch</span>
+      </div>
+
+      <div class="topbar-right">
+        <button type="button" class="icon-btn" id="theme-toggle" aria-label="Toggle color theme" title="Switch theme">
+          <span id="theme-label">Dark</span>
+        </button>
+        <nav id="nav-actions"></nav>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="hero-main">
+        <p class="kicker">Local Food Recovery Infrastructure</p>
+        <h1>Surplus food, routed <em>before</em> it spoils.</h1>
+        <p class="lead">
+          Direct operational coordination between commercial kitchens, campus canteens, and verified relief partners. Publish excess batches in seconds and claim pickups with zero overlap.
+        </p>
+        <div class="hero-actions" id="hero-actions"></div>
+      </div>
+
+      <aside class="telemetry" aria-label="Live network metrics">
+        <div class="telemetry-head">
+          <span>Network Ledger</span>
+          <span class="pulse-indicator"><span class="pulse-dot"></span>Live</span>
+        </div>
+        <div class="telemetry-grid">
+          <div class="metric">
+            <span class="metric-label">Meals Redistributed</span>
+            <span class="metric-value" id="stat-meals">0</span>
+          </div>
+          <div class="metric">
+            <span class="metric-label">Open Batches</span>
+            <span class="metric-value" id="stat-active">0</span>
+          </div>
+          <div class="metric">
+            <span class="metric-label">Verified Partners</span>
+            <span class="metric-value" id="stat-ngos">0</span>
+          </div>
+          <div class="metric">
+            <span class="metric-label">Live Servings Ready</span>
+            <span class="metric-value" id="stat-ready">0</span>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <section class="workflow-strip" aria-label="How the dispatch works">
+      <div class="step">
+        <span class="step-num">01</span>
+        <div>
+          <h3>Kitchen Logs Batch</h3>
+          <p>Donors record dish details, portion count, pickup point, and safe consumption window.</p>
+        </div>
+      </div>
+      <div class="step">
+        <span class="step-num">02</span>
+        <div>
+          <h3>Single-Claim Lock</h3>
+          <p>A verified NGO locks the pickup in one click, preventing duplicate dispatches.</p>
+        </div>
+      </div>
+      <div class="step">
+        <span class="step-num">03</span>
+        <div>
+          <h3>Verified Handover</h3>
+          <p>Once collected, the batch closes and portions are credited to the live impact ledger.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="dispatch-section">
+      <div class="dispatch-header">
+        <div>
+          <h2>Active Dispatch Board</h2>
+          <p class="dispatch-sub" id="feed-summary">Syncing listings...</p>
+        </div>
+
+        <div class="view-toggle" role="group" aria-label="Layout view">
+          <button type="button" class="view-btn active" data-view="grid">Cards</button>
+          <button type="button" class="view-btn" data-view="table">Table</button>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <div class="status-tabs" role="tablist">
+          <button type="button" class="status-tab active" data-status="">All <span class="count" id="cnt-all">0</span></button>
+          <button type="button" class="status-tab" data-status="available">Available <span class="count" id="cnt-available">0</span></button>
+          <button type="button" class="status-tab" data-status="claimed">Claimed <span class="count" id="cnt-claimed">0</span></button>
+          <button type="button" class="status-tab" data-status="completed">Completed <span class="count" id="cnt-completed">0</span></button>
+        </div>
+
+        <div class="toolbar-controls">
+          <input type="search" id="search-input" class="control-input" placeholder="Filter by item, donor, or area...">
+          <select id="category-filter" class="control-select" aria-label="Filter by category">
+            <option value="">All Categories</option>
+            <option value="Veg">Veg Only</option>
+            <option value="Non-Veg">Non-Veg</option>
+            <option value="Packaged">Packaged</option>
+          </select>
+          <select id="sort-select" class="control-select" aria-label="Sort listings">
+            <option value="newest">Sort: Newest</option>
+            <option value="expiring">Sort: Expiring Soon</option>
+            <option value="servings">Sort: Most Servings</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="listings-container" class="listings-grid"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-left">
+        <strong>FoodBridge</strong>
+        <span>Surplus Food Redistribution Network</span>
+      </div>
+      <div class="footer-right">
+        <span>Aligned with UN SDG 2 (Zero Hunger) &amp; SDG 12 (Responsible Consumption)</span>
+      </div>
+    </div>
+  </footer>
+
+  <div id="drawer-backdrop" class="backdrop hidden" aria-hidden="true"></div>
+
+  <aside id="auth-drawer" class="drawer hidden" aria-label="Account access">
+    <div class="drawer-head">
+      <div>
+        <p class="kicker">Partner Portal</p>
+        <h2 id="auth-drawer-title">Sign In</h2>
+      </div>
+      <button type="button" class="btn-ghost" data-close-drawer>Close</button>
+    </div>
+
+    <div class="drawer-tabs">
+      <button type="button" class="drawer-tab active" id="tab-login">Sign In</button>
+      <button type="button" class="drawer-tab" id="tab-register">Register Organization</button>
+    </div>
+
+    <form id="login-form" class="drawer-form">
+      <div class="field">
+        <label for="login-email">Work Email</label>
+        <input type="email" id="login-email" placeholder="dispatch@organization.org" required>
+      </div>
+      <div class="field">
+        <label for="login-password">Password</label>
+        <input type="password" id="login-password" placeholder="Enter password" required>
+      </div>
+      <button type="submit" class="btn-primary btn-full">Access Dispatch</button>
+    </form>
+
+    <form id="register-form" class="drawer-form hidden">
+      <div class="field">
+        <label for="reg-role">Account Type</label>
+        <select id="reg-role" required>
+          <option value="donor">Food Donor (Restaurant, Canteen, Bakery)</option>
+          <option value="ngo">Relief Partner (NGO, Shelter, Volunteer)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="reg-org">Organization Name</label>
+        <input type="text" id="reg-org" placeholder="e.g. Annapurna Community Kitchen" required>
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label for="reg-name">Coordinator Name</label>
+          <input type="text" id="reg-name" placeholder="Full name" required>
+        </div>
+        <div class="field">
+          <label for="reg-phone">Direct Phone</label>
+          <input type="text" id="reg-phone" placeholder="10-digit number" required>
+        </div>
+      </div>
+      <div class="field">
+        <label for="reg-email">Email Address</label>
+        <input type="email" id="reg-email" placeholder="coordinator@org.in" required>
+      </div>
+      <div class="field">
+        <label for="reg-password">Password</label>
+        <input type="password" id="reg-password" placeholder="Minimum 6 characters" required>
+      </div>
+      <div class="field">
+        <label for="reg-address">Operating Address</label>
+        <input type="text" id="reg-address" placeholder="Street, locality, landmark" required>
+      </div>
+      <button type="submit" class="btn-primary btn-full">Register Partner Account</button>
+    </form>
+  </aside>
+
+  <aside id="post-drawer" class="drawer hidden" aria-label="Publish surplus food">
+    <div class="drawer-head">
+      <div>
+        <p class="kicker">Donor Dispatch</p>
+        <h2>Log Surplus Batch</h2>
+      </div>
+      <button type="button" class="btn-ghost" data-close-drawer>Close</button>
+    </div>
+
+    <form id="listing-form" class="drawer-form">
+      <div class="field">
+        <label for="food-title">Batch Description</label>
+        <input type="text" id="food-title" placeholder="e.g. Steamed Rice, Dal Tadka &amp; Chapati" required>
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label for="food-category">Food Category</label>
+          <select id="food-category" required>
+            <option value="Veg">Veg</option>
+            <option value="Non-Veg">Non-Veg</option>
+            <option value="Packaged">Packaged</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="food-servings">Estimated Servings</label>
+          <input type="number" id="food-servings" placeholder="e.g. 30" min="1" required>
+        </div>
+      </div>
+      <div class="field">
+        <label for="food-expires">Safe Consumption Window (Best Before)</label>
+        <input type="datetime-local" id="food-expires" required>
+      </div>
+      <div class="field">
+        <label for="food-address">Pickup Address &amp; Gate Details</label>
+        <input type="text" id="food-address" placeholder="Building, street, pickup counter or gate" required>
+      </div>
+      <button type="submit" class="btn-primary btn-full">Publish to Live Board</button>
+    </form>
+  </aside>
+
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
